@@ -10,6 +10,25 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
+- [What is Scrapy?](#what-is-scrapy)
+- [How to use Scrapy](#how-to-use-scrapy)
+- [Customizing Scrapy Spider](#customizing-scrapy-spider)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is Scrapy?
+
+Scrapy is a Python framework for crawling rather than a parsing library. You write a Spider that
+says where to start, which links to follow and what to pull from each page; Scrapy supplies the
+scheduling, concurrency, retries, throttling and export pipeline around it.
+
+That is the trade-off against a plain `requests` script: more structure to learn up front, and much
+less to write once a job grows past one page. This tutorial covers the project layout, a customised
+Spider, and running a Scrapy project from inside a Python script rather than the command line.
+
 ## How to use Scrapy
 
 This section briefly explains setting up a Scrapy project for web scraping use cases. Creating a Scrapy project for web scraping in Python is a simple three-step procedure. 
@@ -198,3 +217,61 @@ Here is what the output file looks like:
 
 ![books_data.csv file's partial snippet](images/output_books_data_csv.png)
 
+## Practical use cases
+
+| Use case | What Scrapy handles for you |
+| --- | --- |
+| Crawling a whole catalogue | Link following with duplicate filtering |
+| Scheduled, repeatable jobs | A project layout that survives being handed over |
+| Polite high-volume collection | Built-in throttling, retries and concurrency limits |
+| Structured exports | Item pipelines to JSON, CSV or a database |
+| Several sites at once | One Spider per site inside a single project |
+| Running from other Python code | `CrawlerProcess`, as the last section shows |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=scrapy-web-scraping&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Scrapy or Beautiful Soup?
+
+Beautiful Soup parses one page you fetched. Scrapy crawls many and manages the queue. If you are
+following links, it is Scrapy.
+
+### Does Scrapy run JavaScript?
+
+No. It fetches HTML as served, so client-side content needs a rendering step or an API that returns
+the rendered page.
+
+### How do I slow a Spider down?
+
+`DOWNLOAD_DELAY` and `AUTOTHROTTLE_ENABLED` in settings. Both are better than concurrency limits
+alone, because they adapt to how the target responds.
+
+### Can I run a Spider without the command line?
+
+Yes — the final section runs a Scrapy project from inside a Python script, which is what you want
+when a scheduler or another service starts the job.
+
+### Where do proxies fit in?
+
+In the downloader middleware, so every request in the crawl is routed the same way rather than
+per-Spider.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=scrapy-web-scraping&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=scrapy-web-scraping&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=scrapy-web-scraping&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=scrapy-web-scraping&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=scrapy-web-scraping&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
